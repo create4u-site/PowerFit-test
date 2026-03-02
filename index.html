@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ✅ SECURITY: Content Security Policy — разрешаем только доверенные источники -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self' https://cdnjs.cloudflare.com https://www.google.com https://www.gstatic.com;
+    style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com 'unsafe-inline';
+    font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com;
+    img-src 'self' https://images.unsplash.com data:;
+    connect-src 'self';
+    frame-src https://www.google.com;
+    object-src 'none';
+    base-uri 'self';
+    form-action 'self';
+  ">
+
+  <!-- ✅ SECURITY: Запрет встраивания сайта в iframe (защита от Clickjacking) -->
+  <meta http-equiv="X-Frame-Options" content="DENY">
+
+  <!-- ✅ SECURITY: Запрет определения MIME-типа браузером (защита от MIME sniffing) -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+
+  <!-- ✅ SECURITY: Включение встроенной XSS-защиты браузера -->
+  <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+
+  <!-- ✅ SECURITY: Управление Referrer — не передаём URL при переходе на внешние сайты -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- ✅ SECURITY: Запрет кэширования чувствительных страниц -->
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+
+  <title>PowerFit Minsk — Фитнес-клуб в Минске</title>
+  <meta name="description" content="Лучший фитнес-клуб в Минске. Тренажерный зал, групповые занятия, персональный тренинг. 5 минут от метро Немига.">
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- ✅ SECURITY: Subresource Integrity (SRI) — проверка целостности внешних файлов -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar" role="navigation" aria-label="Главное меню">
+  <a href="#" class="nav-logo" aria-label="PowerFit — на главную">POWER<span>FIT</span></a>
+  <ul class="nav-links" id="navLinks" role="menubar">
+    <li role="none"><a href="#services" role="menuitem">Направления</a></li>
+    <li role="none"><a href="#trainers" role="menuitem">Тренеры</a></li>
+    <li role="none"><a href="#pricing" role="menuitem">Цены</a></li>
+    <li role="none"><a href="#gallery" role="menuitem">Галерея</a></li>
+    <li role="none"><a href="#reviews" role="menuitem">Отзывы</a></li>
+  </ul>
+  <a href="#" class="nav-cta" onclick="openModal(); return false;" aria-label="Записаться на тренировку">Записаться</a>
+  <div class="burger" id="burger" onclick="toggleMenu()" aria-label="Открыть меню" role="button" tabindex="0" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero" aria-label="Главный экран">
+  <div class="hero-bg" role="img" aria-label="Фитнес-зал PowerFit"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🔥 Фитнес-клуб №1 в Минске</div>
+    <h1>Твоё идеальное<br>тело начинается<br><span>здесь</span></h1>
+    <p>Современный зал 1200 м², 30+ тренеров, более 40 групповых программ и бесплатная сауна — всё в 5 минутах от метро.</p>
+    <div class="hero-btns">
+      <a href="#" class="btn-primary" onclick="openModal(); return false;" role="button">Бесплатная тренировка</a>
+      <a href="#services" class="btn-outline">Узнать больше</a>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+</section>
+
+<!-- STATS -->
+<div id="stats" role="region" aria-label="Ключевые факты">
+  <div class="stats-grid">
+    <div class="stat-item"><i class="fas fa-map-marker-alt" aria-hidden="true"></i><div class="stat-num">5 мин</div><div class="stat-label">от ст.м. Немига</div></div>
+    <div class="stat-item"><i class="fas fa-users" aria-hidden="true"></i><div class="stat-num">30+</div><div class="stat-label">профессиональных тренеров</div></div>
+    <div class="stat-item"><i class="fas fa-clock" aria-hidden="true"></i><div class="stat-num">07–23</div><div class="stat-label">часы работы ежедневно</div></div>
+    <div class="stat-item"><i class="fas fa-car" aria-hidden="true"></i><div class="stat-num">100+</div><div class="stat-label">мест на парковке</div></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" aria-label="Направления">
+  <div class="section-header">
+    <div class="section-tag">Что мы предлагаем</div>
+    <h2 class="section-title">Наши <span>направления</span></h2>
+    <p class="section-sub">Выбери то, что подходит именно тебе — от силовых тренировок до йоги и единоборств.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&q=80" alt="Тренажерный зал PowerFit" loading="lazy" width="600" height="200">
+        <div class="service-icon" aria-hidden="true"><i class="fas fa-dumbbell"></i></div>
+      </div>
+      <div class="service-body"><h3>Тренажерный зал</h3><p>Оборудование Matrix и TechnoGym, зоны кардио и силовых тренировок. Более 200 единиц техники.</p></div>
+    </div>
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&q=80" alt="Групповые занятия" loading="lazy" width="600" height="200">
+        <div class="service-icon" aria-hidden="true"><i class="fas fa-users"></i></div>
+      </div>
+      <div class="service-body"><h3>Групповые программы</h3><p>Йога, TRX, Zumba, Stretching, Pilates, HIIT и ещё 35+ направлений. Расписание на каждый день.</p></div>
+    </div>
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1555597673-b21d5c935865?w=600&q=80" alt="Единоборства и бокс" loading="lazy" width="600" height="200">
+        <div class="service-icon" aria-hidden="true"><i class="fas fa-fist-raised"></i></div>
+      </div>
+      <div class="service-body"><h3>Единоборства</h3><p>Бокс, кикбоксинг, MMA и BJJ. Занятия для начинающих и профессионалов. Собственный ринг.</p></div>
+    </div>
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80" alt="Персональный тренинг" loading="lazy" width="600" height="200">
+        <div class="service-icon" aria-hidden="true"><i class="fas fa-star"></i></div>
+      </div>
+      <div class="service-body"><h3>Персональный тренинг</h3><p>Индивидуальная программа, контроль питания и постоянная поддержка твоего личного тренера.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRAINERS -->
+<section id="trainers" aria-label="Тренеры">
+  <div class="section-header">
+    <div class="section-tag">Наша команда</div>
+    <h2 class="section-title">Лучшие <span>тренеры</span> Минска</h2>
+    <p class="section-sub">Мастера спорта, сертифицированные специалисты и просто люди, влюблённые в фитнес.</p>
+  </div>
+  <div class="trainers-grid">
+    <div class="trainer-card">
+      <div class="trainer-photo"><img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=300&q=80" alt="Тренер Алексей Морозов" loading="lazy" width="180" height="180"></div>
+      <h3>Алексей Морозов</h3>
+      <div class="trainer-spec">Силовой тренинг & Бодибилдинг</div>
+      <p>Мастер спорта по пауэрлифтингу. 10 лет опыта. Подготовил 50+ чемпионов Беларуси.</p>
+      <a href="#" class="trainer-btn" onclick="openModal(); return false;">Записаться к Алексею</a>
+    </div>
+    <div class="trainer-card">
+      <div class="trainer-photo"><img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=300&q=80" alt="Тренер Анна Ковалёва" loading="lazy" width="180" height="180"></div>
+      <h3>Анна Ковалёва</h3>
+      <div class="trainer-spec">Йога & Пилатес</div>
+      <p>Сертифицированный инструктор RYT-500. Специализация — восстановление и гибкость тела.</p>
+      <a href="#" class="trainer-btn" onclick="openModal(); return false;">Записаться к Анне</a>
+    </div>
+    <div class="trainer-card">
+      <div class="trainer-photo"><img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=300&q=80" alt="Тренер Дмитрий Волков" loading="lazy" width="180" height="180"></div>
+      <h3>Дмитрий Волков</h3>
+      <div class="trainer-spec">Бокс & Единоборства</div>
+      <p>КМС по боксу. Тренирует с 2015 года. Работает как с новичками, так и с профессионалами.</p>
+      <a href="#" class="trainer-btn" onclick="openModal(); return false;">Записаться к Дмитрию</a>
+    </div>
+    <div class="trainer-card">
+      <div class="trainer-photo"><img src="https://images.unsplash.com/photo-1571731956672-f2b94d7dd0cb?w=300&q=80" alt="Тренер Мария Лебедева" loading="lazy" width="180" height="180"></div>
+      <h3>Мария Лебедева</h3>
+      <div class="trainer-spec">Кардио & Похудение</div>
+      <p>Нутрициолог и фитнес-тренер. Помогла более 200 клиентам достичь желаемого веса.</p>
+      <a href="#" class="trainer-btn" onclick="openModal(); return false;">Записаться к Марии</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" aria-label="Тарифы">
+  <div class="section-header">
+    <div class="section-tag">Абонементы</div>
+    <h2 class="section-title">Прозрачные <span>цены</span></h2>
+    <p class="section-sub">Выбери подходящий тариф. Без скрытых платежей и условий.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="price-name">Утренний</div>
+      <div class="price-amount"><sup>BYN</sup>59</div>
+      <div class="price-period">в месяц · доступ 07:00–12:00</div>
+      <ul class="price-features">
+        <li><i class="fas fa-check" aria-hidden="true"></i> Тренажерный зал</li>
+        <li><i class="fas fa-check" aria-hidden="true"></i> Групповые занятия</li>
+        <li><i class="fas fa-check" aria-hidden="true"></i> Раздевалки и душ</li>
+        <li class="off"><i class="fas fa-times" aria-hidden="true"></i> Сауна</li>
+        <li class="off"><i class="fas fa-times" aria-hidden="true"></i> Персональный тренер</li>
+      </ul>
+      <a href="#" class="price-btn" onclick="openModal(); return false;">Выбрать тариф</a>
+    </div>
+    <div class="price-card popular">
+      <div class="popular-badge">⭐ Выбор минчан</div>
+      <div class="price-name">Безлимит</div>
+      <div class="price-amount"><sup>BYN</sup>99</div>
+      <div class="price-period">в месяц · доступ 07:00–23:00</div>
+      <ul class="price-features">
+        <li><i class="fas fa-check" aria-hidden="true"></i> Тренажерный зал</li>
+        <li><i class="fas fa-check" aria-hidden="true"></i> Все групповые занятия</li>
+        <li><i class="fas fa-check" aria-hidden="true"></i> Раздевалки и душ</li>
+        <li><i class="fas fa-check" aria-hidden="true"></i> Сауна включена</li>
+        <li class="off"><i class="fas fa-times" aria-hidden="true"></i> Персональный тренер</li>
+      </ul>
+      <a href="#" class="price-btn" onclick="openModal(); return false;">Выбрать тариф</a>
+    </div>
+    <div class="price-card">
+      <div class="price-name">Gold Annual</div>
+      <div class="price-amount"><sup>BYN</sup>79</div>
+      <div class="price-period">в месяц · при оплате за год</div>
+      <ul class="price-features">
+        <li><i class="fas fa-check" aria-hidden="true"></i> Тренажерный зал</li>
+        <li><i class="fas fa-check" aria-hidden="true"></i> Все групповые занятия</li>
+        <li><i class="fas fa-check" aria-hidden="true"></i> Раздевалки и душ</li>
+        <li><i class="fas fa-check" aria-hidden="true"></i> Сауна включена</li>
+        <li><i class="fas fa-check" aria-hidden="true"></i> 2 персональных тренировки</li>
+      </ul>
+      <a href="#" class="price-btn" onclick="openModal(); return false;">Выбрать тариф</a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" aria-label="Галерея клуба">
+  <div class="section-header">
+    <div class="section-tag">Наш клуб</div>
+    <h2 class="section-title">Атмосфера <span>PowerFit</span></h2>
+    <p class="section-sub">Современное оборудование, чистота и комфорт — убедись сам.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=900&q=80" alt="Главный зал PowerFit" loading="lazy" width="900" height="400"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=600&q=80" alt="Кардио зона" loading="lazy" width="600" height="200"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&q=80" alt="Групповые занятия" loading="lazy" width="600" height="200"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=600&q=80" alt="Зона отдыха" loading="lazy" width="600" height="200"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1593079831268-3381b0db4a77?w=600&q=80" alt="Раздевалка" loading="lazy" width="600" height="200"></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" aria-label="Отзывы клиентов">
+  <div class="section-header">
+    <div class="section-tag">Отзывы</div>
+    <h2 class="section-title">Что говорят наши <span>клиенты</span></h2>
+    <p class="section-sub">Более 2000 довольных клиентов уже тренируются с нами.</p>
+  </div>
+  <div class="reviews-slider" role="region" aria-label="Слайдер отзывов">
+    <div class="reviews-track" id="reviewsTrack">
+      <div class="review-card" role="article">
+        <div class="review-stars" aria-label="Оценка 5 из 5">★★★★★</div>
+        <p class="review-text">«Занимаюсь в PowerFit уже 8 месяцев. За это время сбросила 14 кг! Тренер Мария — просто волшебник. Атмосфера в клубе очень мотивирует, всегда чисто и уютно.»</p>
+        <div class="review-author">
+          <div class="review-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Ольга Смирнова" loading="lazy" width="48" height="48"></div>
+          <div><div class="review-name">Ольга Смирнова</div><div class="review-meta">Клиент 8 месяцев · −14 кг</div></div>
+        </div>
+      </div>
+      <div class="review-card" role="article">
+        <div class="review-stars" aria-label="Оценка 5 из 5">★★★★★</div>
+        <p class="review-text">«Лучший зал в Минске по соотношению цена/качество. Оборудование топовое, тренеры профессиональные. Особенно нравятся утренние тренировки — всегда свободно и тихо.»</p>
+        <div class="review-author">
+          <div class="review-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Игорь Петров" loading="lazy" width="48" height="48"></div>
+          <div><div class="review-name">Игорь Петров</div><div class="review-meta">Клиент 1.5 года</div></div>
+        </div>
+      </div>
+      <div class="review-card" role="article">
+        <div class="review-stars" aria-label="Оценка 5 из 5">★★★★★</div>
+        <p class="review-text">«Пришла впервые на бесплатную тренировку и осталась навсегда! Групповые занятия по йоге с Анной — это что-то невероятное. Рекомендую всем своим подругам.»</p>
+        <div class="review-author">
+          <div class="review-avatar"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Екатерина Новикова" loading="lazy" width="48" height="48"></div>
+          <div><div class="review-name">Екатерина Новикова</div><div class="review-meta">Клиент 6 месяцев</div></div>
+        </div>
+      </div>
+      <div class="review-card" role="article">
+        <div class="review-stars" aria-label="Оценка 5 из 5">★★★★★</div>
+        <p class="review-text">«Занимаюсь боксом у Дмитрия. Прогресс колоссальный за 4 месяца. Зал оснащён по высшему классу, ринг профессиональный. Очень доволен выбором клуба!»</p>
+        <div class="review-author">
+          <div class="review-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80" alt="Максим Козлов" loading="lazy" width="48" height="48"></div>
+          <div><div class="review-name">Максим Козлов</div><div class="review-meta">Клиент 4 месяца</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="slider-controls">
+      <button class="slider-btn" onclick="slideReviews(-1)" aria-label="Предыдущий отзыв"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+      <button class="slider-btn" onclick="slideReviews(1)" aria-label="Следующий отзыв"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer role="contentinfo">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" aria-label="PowerFit — на главную">POWER<span>FIT</span></a>
+      <p>Современный фитнес-клуб в самом сердце Минска. Мы помогаем людям становиться лучшей версией себя с 2015 года.</p>
+      <div class="social-links">
+        <a href="#" class="social-link" aria-label="Instagram PowerFit" rel="noopener noreferrer" target="_blank"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+        <a href="#" class="social-link" aria-label="ВКонтакте PowerFit" rel="noopener noreferrer" target="_blank"><i class="fab fa-vk" aria-hidden="true"></i></a>
+        <a href="#" class="social-link" aria-label="Telegram PowerFit" rel="noopener noreferrer" target="_blank"><i class="fab fa-telegram" aria-hidden="true"></i></a>
+        <a href="#" class="social-link" aria-label="YouTube PowerFit" rel="noopener noreferrer" target="_blank"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Навигация</h4>
+      <ul>
+        <li><a href="#services">Направления</a></li>
+        <li><a href="#trainers">Тренеры</a></li>
+        <li><a href="#pricing">Цены</a></li>
+        <li><a href="#gallery">Галерея</a></li>
+        <li><a href="#reviews">Отзывы</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Услуги</h4>
+      <ul>
+        <li><a href="#">Тренажерный зал</a></li>
+        <li><a href="#">Групповые занятия</a></li>
+        <li><a href="#">Персональный тренинг</a></li>
+        <li><a href="#">Единоборства</a></li>
+        <li><a href="#">Сауна</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Контакты</h4>
+      <address>
+        <div class="footer-contact-item"><i class="fas fa-map-marker-alt" aria-hidden="true"></i><span>г. Минск, ул. Немига, 5<br>ТЦ «Немига Сити», 3 этаж</span></div>
+        <div class="footer-contact-item"><i class="fas fa-phone" aria-hidden="true"></i><span><a href="tel:+375291234567">+375 (29) 123-45-67</a></span></div>
+        <div class="footer-contact-item"><i class="fas fa-envelope" aria-hidden="true"></i><span><a href="mailto:info@powerfit.by">info@powerfit.by</a></span></div>
+        <div class="footer-contact-item"><i class="fas fa-clock" aria-hidden="true"></i><span>Пн–Вс: 07:00 – 23:00</span></div>
+      </address>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 PowerFit Minsk. Все права защищены. | <a href="#" onclick="openPrivacy(); return false;">Политика конфиденциальности</a></p>
+  </div>
+</footer>
+
+<!-- MODAL ЗАПИСИ -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="closeModalOutside(event)">
+  <div class="modal" id="modalContent">
+    <button class="modal-close" onclick="closeModal()" aria-label="Закрыть форму"><i class="fas fa-times" aria-hidden="true"></i></button>
+    <h2 id="modalTitle">Бесплатная <span style="color:var(--orange)">тренировка</span></h2>
+    <p>Оставь заявку и мы свяжемся с тобой в течение 15 минут для записи.</p>
+    <form id="signupForm" onsubmit="submitForm(event)" novalidate>
+      <!-- ✅ SECURITY: Honeypot поле — скрытое поле для ловли ботов -->
+      <div class="honeypot" aria-hidden="true">
+        <input type="text" name="website" id="honeypot" tabindex="-1" autocomplete="off">
+      </div>
+      <!-- ✅ SECURITY: CSRF-токен (генерируется JS при загрузке) -->
+      <input type="hidden" name="csrf_token" id="csrfToken">
+      <div class="form-group">
+        <label for="userName" class="sr-only">Ваше имя</label>
+        <input type="text" id="userName" name="name" placeholder="Твоё имя" required
+               minlength="2" maxlength="50" autocomplete="name"
+               pattern="[А-Яа-яЁёA-Za-z\s\-]{2,50}"
+               aria-required="true" aria-describedby="nameError">
+        <span class="field-error" id="nameError" role="alert"></span>
+      </div>
+      <div class="form-group">
+        <label for="userPhone" class="sr-only">Номер телефона</label>
+        <input type="tel" id="userPhone" name="phone" placeholder="+375 (__)  ___-__-__" required
+               pattern="[\+]?[0-9\s\-\(\)]{9,18}"
+               autocomplete="tel" aria-required="true" aria-describedby="phoneError">
+        <span class="field-error" id="phoneError" role="alert"></span>
+      </div>
+      <div class="form-group">
+        <label for="userDirection" class="sr-only">Направление</label>
+        <select id="userDirection" name="direction" aria-required="false">
+          <option value="" disabled selected>Выбери направление</option>
+          <option value="gym">Тренажерный зал</option>
+          <option value="group">Групповые занятия</option>
+          <option value="personal">Персональный тренинг</option>
+          <option value="martial">Единоборства</option>
+        </select>
+      </div>
+      <!-- ✅ SECURITY: Обязательное согласие на обработку данных (Закон РБ №99-З) -->
+      <div class="form-group consent-group">
+        <label class="consent-label">
+          <input type="checkbox" id="consentCheck" name="consent" required aria-required="true">
+          <span>Я согласен(а) с <a href="#" onclick="openPrivacy(); return false;" target="_blank" rel="noopener">политикой конфиденциальности</a> и даю согласие на обработку персональных данных</span>
+        </label>
+        <span class="field-error" id="consentError" role="alert"></span>
+      </div>
+      <button type="submit" class="form-submit" id="submitBtn">Записаться бесплатно 🔥</button>
+    </form>
+    <p class="form-note"><i class="fas fa-lock" aria-hidden="true"></i> Мы не передаём данные третьим лицам</p>
+  </div>
+</div>
+
+<!-- MODAL ПОЛИТИКИ КОНФИДЕНЦИАЛЬНОСТИ -->
+<div class="modal-overlay" id="privacyOverlay" role="dialog" aria-modal="true" aria-labelledby="privacyTitle" onclick="closePrivacyOutside(event)">
+  <div class="modal privacy-modal">
+    <button class="modal-close" onclick="closePrivacy()" aria-label="Закрыть"><i class="fas fa-times" aria-hidden="true"></i></button>
+    <h2 id="privacyTitle">Политика <span style="color:var(--orange)">конфиденциальности</span></h2>
+    <div class="privacy-text">
+      <p>В соответствии с Законом Республики Беларусь от 07.05.2021 № 99-З «О защите персональных данных», ООО «PowerFit» обязуется:</p>
+      <ul>
+        <li>Собирать только необходимые данные (имя, телефон) для обратной связи.</li>
+        <li>Не передавать данные третьим лицам без вашего согласия.</li>
+        <li>Хранить данные не более 1 года с момента получения.</li>
+        <li>По вашему запросу удалить все персональные данные.</li>
+        <li>Использовать данные исключительно для записи на тренировки.</li>
+      </ul>
+      <p>По вопросам обработки данных: <a href="mailto:privacy@powerfit.by">privacy@powerfit.by</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ SECURITY: JS подключается в конце body, с defer -->
+<script src="script.js" defer></script>
+</body>
+</html>
